@@ -165,8 +165,8 @@ function load_file(files) {
                     FS.writeFile('/tmp/'+file.name , uint8Array); 
                     var res = Module.ccall('file_ready',  // C function name
                         null,
-                        ['string'],  // name
-                        [file.name]);
+                        ['string', 'string'],  // name, dir
+                        [file.name, '/tmp/']);
                     if (res == 0) {
                         console.warn('file_ready failed!');
                     } 
